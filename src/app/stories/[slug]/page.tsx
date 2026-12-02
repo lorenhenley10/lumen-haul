@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProjectHero } from "@/components/stories/project-hero";
 import { StoryFilms } from "@/components/stories/story-films";
+import { StoryReception } from "@/components/stories/story-reception";
 import { DragGallery } from "@/components/stories/drag-gallery";
 import { SplitText } from "@/components/motion/split-text";
 import { Reveal } from "@/components/motion/reveal";
@@ -60,6 +61,10 @@ export default async function ProjectPage({
             {/* Any further films in this story come before the stills: scrolling
                 off the hero should land on more work, not on support material. */}
             <StoryFilms client={project.client} films={project.moreFilms} />
+
+            {/* How the piece did once it was out. Renders nothing for stories
+                without one, which is most of them. */}
+            <StoryReception reception={project.reception} />
 
             {/* Not every project has a stills set. The HEADING has to be inside
                 this condition too — half the slate has no stills, and hanging

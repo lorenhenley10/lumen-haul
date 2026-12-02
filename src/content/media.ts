@@ -161,6 +161,32 @@ export function derivedStills(slug: string, altPrefix: string): ImageAsset[] {
   });
 }
 
+/**
+ * A screenshot of a post, at derived/<slug>/press/<file>.
+ *
+ * Not under stills/ on purpose: the image loader ladders anything in a stills
+ * folder into width rungs, and nobody has cut rungs for these. Outside it, the
+ * loader hands the URL back untouched and the one file is served as-is.
+ *
+ * Name the file with a hash of its bytes, the same as the stills, so a
+ * replacement screenshot arrives at a new URL past the one-year cache.
+ */
+export function derivedPressImage(
+  slug: string,
+  file: string,
+  opts: { alt: string; width: number; height: number },
+): ImageAsset {
+  return {
+    kind: "image",
+    id: `${slug}-press-${file.replace(/\.jpe?g$/, "")}`,
+    src: `${DERIVED}/${slug}/press/${file}`,
+    alt: opts.alt,
+    aspect: opts.height > opts.width ? "3/4" : "16/9",
+    width: opts.width,
+    height: opts.height,
+  };
+}
+
 /** A video with no file behind it yet. Renders as poster only, fetches nothing. */
 export function video(
   id: string,

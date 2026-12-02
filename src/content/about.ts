@@ -94,6 +94,7 @@ export const services: Service[] = [
  */
 export const clients = [
   "Formula Drift",
+  "Fish Audio",
   "Blazar",
   "Nozomio",
   "Shoreline Motoring",

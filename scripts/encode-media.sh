@@ -54,6 +54,7 @@ blazar-mantis-135|Stories/Blazar/MANTIS/Blazar MANTIS 135mm T3.2 First Look.mp4|
 blazar-mantis-25-100|Stories/Blazar/MANTIS/Blazar MANTIS 25mm & 100mm Lens Test _ Classic Car Show_2160p.mp4|0
 nozomio-folk-doordash|Stories/Nozomio/V2 Folk DoorDash Credit Giveway Promo.mp4|6
 fd-2022-buy-now-japan|Stories/Formula Drift 2022 - Buy Now Japan/SLC/FD SLC Final Cut.mp4|8.5
+fish-audio-live-3|Stories/Fish Audio/live 3 final with subtitle 4k.mov|4
 shoreline-f150-raptor|Stories/Shoreline Motoring/F150/Shoreline F150 Raptor R new music edit final.mp4|37
 88-silo|Stories/88/88 - Final final final.mp4|18
 los-lamentos|Stories/Los Lamentos/Los Lamentos Promo Final.mp4|30

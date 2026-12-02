@@ -91,6 +91,24 @@ export interface StoryFilm {
   loop: VideoAsset;
 }
 
+/**
+ * How a story landed once it was out: a screenshot of the post that carried
+ * it, and the one number worth saying about that post.
+ *
+ * A screenshot rather than an embed. An embedded post loads a third-party
+ * script, tracks the visitor and can be deleted out from under the page; a
+ * picture of it is none of those things and still reads as proof.
+ */
+export interface StoryReception {
+  /** Where it ran. Set small above the figure. */
+  label: string;
+  /** The headline number, e.g. "2M+ views". */
+  figure: string;
+  /** One or two sentences under the figure. */
+  body: string;
+  image: ImageAsset;
+}
+
 export interface Project {
   slug: string;
   /** Brand or client. Rendered in the medium weight. */
@@ -114,6 +132,8 @@ export interface Project {
   moreFilms: StoryFilm[];
   /** Behind-the-scenes stills for the drag gallery. */
   gallery: ImageAsset[];
+  /** How the piece did once posted. Absent for most stories. */
+  reception?: StoryReception;
   credits: Credit[];
   year: number;
 }

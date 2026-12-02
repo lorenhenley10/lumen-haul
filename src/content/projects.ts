@@ -1,5 +1,10 @@
 import type { PlayableFilm, Project, StoryFilm } from "./types";
-import { derivedFilm, derivedLoop, derivedStills } from "./media";
+import {
+  derivedFilm,
+  derivedLoop,
+  derivedPressImage,
+  derivedStills,
+} from "./media";
 
 /**
  * The slate.
@@ -11,9 +16,9 @@ import { derivedFilm, derivedLoop, derivedStills } from "./media";
  * ORDER IS INTENTIONAL. `index` and array position drive both the /stories
  * grid and the home reel — including the reel's numbered rail — so reordering
  * this array reorders the site and renumbers it to match. Nothing else needs
- * touching. The opening four were specified directly; 5-10 are sequenced for
- * visual rhythm, closing on the vertical product piece as a deliberate format
- * change.
+ * touching. The opening five were specified directly — Formula Drift, Fish
+ * Audio, Blazar, Shoreline, Nozomio — and the rest are sequenced for visual
+ * rhythm.
  *
  * The home hero's background film is chosen separately, in media.ts, and is
  * currently the Shoreline Raptor. A project appearing both there and in the
@@ -77,6 +82,16 @@ interface ProjectSeed {
   vertical?: boolean;
   /** Further films in this story, in page order below the hero. */
   moreFilms?: StoryFilmSeed[];
+  /**
+   * The post that carried the piece, as a screenshot in the hero's media
+   * folder under press/. `file` is the hashed filename on disk.
+   */
+  reception?: {
+    label: string;
+    figure: string;
+    body: string;
+    image: { file: string; alt: string; width: number; height: number };
+  };
   credits?: [string, string][];
   year: number;
 }
@@ -92,13 +107,25 @@ const seeds: ProjectSeed[] = [
     year: 2022,
   },
   {
-    slug: "nozomio-folk-doordash",
-    client: "Nozomio",
-    title: "Folk × DoorDash Giveaway",
+    slug: "fish-audio",
+    client: "Fish Audio",
+    title: "Live 3 Launch Film",
+    media: "fish-audio-live-3",
     summary:
-      "A short promo cut for a credit giveaway campaign — fast, bright, and built to hold attention in a feed rather than a cinema.",
-    filmDuration: 34,
-    year: 2025,
+      "The launch film for Live 3, Fish Audio's full-duplex voice model. Taking a mock McDonald's order, it listens, speaks, and interjects so naturally that it's hard to tell it isn't human.",
+    filmDuration: 132,
+    reception: {
+      label: "On X",
+      figure: "2M+ views",
+      body: "Rissa Cao, Fish Audio's co-founder and CEO, launched Live 3 with this film. The post passed two million views.",
+      image: {
+        file: "x-post.d29a5adf.jpg",
+        alt: "Rissa Cao's post on X introducing Fish Audio Live 3, with the film's title card and a view count of 2M.",
+        width: 1288,
+        height: 1564,
+      },
+    },
+    year: 2026,
   },
   {
     // Named for the client, not a film: the story holds three, and a URL naming
@@ -153,6 +180,15 @@ const seeds: ProjectSeed[] = [
       },
     ],
     year: 2024,
+  },
+  {
+    slug: "nozomio-folk-doordash",
+    client: "Nozomio",
+    title: "Folk × DoorDash Giveaway",
+    summary:
+      "A short promo cut for a credit giveaway campaign — fast, bright, and built to hold attention in a feed rather than a cinema.",
+    filmDuration: 34,
+    year: 2025,
   },
   {
     slug: "88-silo",
@@ -306,6 +342,16 @@ export const projects: Project[] = seeds.map((seed, i) => {
     // it, so this is a single folder. Absent means absent: the story page drops
     // the whole section, heading included, when this is empty.
     gallery: seed.stills ? derivedStills(seed.stills, label) : [],
+    reception: seed.reception && {
+      label: seed.reception.label,
+      figure: seed.reception.figure,
+      body: seed.reception.body,
+      image: derivedPressImage(heroMedia, seed.reception.image.file, {
+        alt: seed.reception.image.alt,
+        width: seed.reception.image.width,
+        height: seed.reception.image.height,
+      }),
+    },
     credits: (seed.credits ?? []).map(([role, name]) => ({ role, name })),
     moreFilms,
     year: seed.year,
