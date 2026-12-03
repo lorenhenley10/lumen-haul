@@ -50,7 +50,11 @@ export function ProjectCard({ project }: { project: Project }) {
           className="transition-transform duration-[var(--duration-slow)] ease-[var(--ease-out-expo)] group-hover/card:scale-[1.01]"
         >
           <AutoVideo
-            asset={project.loop}
+            asset={
+              project.thumbnail
+                ? { ...project.loop, poster: project.thumbnail }
+                : project.loop
+            }
             active={active}
             onProgress={handleProgress}
           />

@@ -29,7 +29,7 @@ export async function generateMetadata({
     openGraph: {
       title: `${project.client} — ${project.title}`,
       description: project.summary,
-      images: [{ url: project.film.poster }],
+      images: [{ url: project.thumbnail ?? project.film.poster }],
     },
   };
 }

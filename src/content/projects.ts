@@ -4,6 +4,7 @@ import {
   derivedLoop,
   derivedPressImage,
   derivedStills,
+  derivedThumbnail,
 } from "./media";
 
 /**
@@ -78,6 +79,11 @@ interface ProjectSeed {
   stills?: string;
   /** Duration of the full film in seconds, measured from the encode. */
   filmDuration: number;
+  /**
+   * Hashed filename of a designed thumbnail in the hero's media folder, for
+   * the /stories card and link previews. See `Project.thumbnail`.
+   */
+  thumbnail?: string;
   /** True for the two vertically-shot pieces. */
   vertical?: boolean;
   /** Further films in this story, in page order below the hero. */
@@ -111,6 +117,8 @@ const seeds: ProjectSeed[] = [
     client: "Fish Audio",
     title: "Live 3 Launch Film",
     media: "fish-audio-live-3",
+    // The cover Fish Audio posted the film with on X.
+    thumbnail: "thumbnail.1def017f.jpg",
     summary:
       "The launch film for Live 3, Fish Audio's full-duplex voice model. Taking a mock McDonald's order, it listens, speaks, and interjects so naturally that it's hard to tell it isn't human.",
     filmDuration: 132,
@@ -338,6 +346,7 @@ export const projects: Project[] = seeds.map((seed, i) => {
       duration: seed.filmDuration,
     }),
     loop: derivedLoop(heroMedia, { alt: `${label}, silent loop`, aspect }),
+    thumbnail: seed.thumbnail && derivedThumbnail(heroMedia, seed.thumbnail),
     // A story has one behind-the-scenes set regardless of how many films sit in
     // it, so this is a single folder. Absent means absent: the story page drops
     // the whole section, heading included, when this is empty.

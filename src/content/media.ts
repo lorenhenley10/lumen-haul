@@ -190,6 +190,15 @@ export function derivedPressImage(
   };
 }
 
+/**
+ * A designed thumbnail at derived/<slug>/<file>, e.g. the cover a client used
+ * when they posted the film. Hash-named like the press images, for the same
+ * cache reason.
+ */
+export function derivedThumbnail(slug: string, file: string): string {
+  return `${DERIVED}/${slug}/${file}`;
+}
+
 /** A video with no file behind it yet. Renders as poster only, fetches nothing. */
 export function video(
   id: string,

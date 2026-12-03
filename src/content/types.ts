@@ -126,6 +126,16 @@ export interface Project {
   /** Muted loop used for the card and reel backgrounds. */
   loop: VideoAsset;
   /**
+   * A designed thumbnail for the /stories card and link previews, in place of
+   * the loop's own first frame. Absent for most stories.
+   *
+   * Deliberately NOT used by the story hero or the home reel: both set the
+   * title over the frame, and under reduced motion the poster is all that ever
+   * shows, so a thumbnail with its own lettering would sit under the title for
+   * good.
+   */
+  thumbnail?: string;
+  /**
    * Further films in the same story, in the order they appear below the hero.
    * Empty for single-film stories, which is most of them.
    */
