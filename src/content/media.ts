@@ -90,6 +90,9 @@ const LOOP_REVISION: Record<string, number> = {
   // Re-cut from 60s to 1s. 60s landed inside the red-and-black lens product
   // sequence, so the preview was all graphic and no footage.
   "blazar-mantis-135": 2,
+  // 2: moved from 4s to 4.2s. The cut into the wide shot lands at 4.167s, so
+  // the first cut opened on five frames of the title shot before it.
+  "fish-audio-live-3": 2,
 };
 
 /** `?v=n` for a re-cut slug, or an empty string for a first cut. */
