@@ -5,6 +5,7 @@ import { useCallback, useState } from "react";
 import { AutoVideo } from "@/components/media/auto-video";
 import { MediaFrame } from "@/components/media/media-frame";
 import { useVideo } from "@/components/media/video-provider";
+import { cn } from "@/lib/cn";
 import { useMediaQuery } from "@/lib/hooks";
 import { heroFilmOf } from "@/content/projects";
 import type { Project } from "@/content/types";
@@ -33,6 +34,11 @@ export function ProjectCard({ project }: { project: Project }) {
   // viewport detection does (passing `undefined` hands control back to it).
   const active = canHover ? hovered : undefined;
 
+  const poster = project.thumbnail ?? project.loop.poster;
+  const asset = project.thumbnail
+    ? { ...project.loop, poster: project.thumbnail }
+    : project.loop;
+
   return (
     <div
       className="group/card"
@@ -50,14 +56,30 @@ export function ProjectCard({ project }: { project: Project }) {
           className="transition-transform duration-[var(--duration-slow)] ease-[var(--ease-out-expo)] group-hover/card:scale-[1.01]"
         >
           <AutoVideo
-            asset={
-              project.thumbnail
-                ? { ...project.loop, poster: project.thumbnail }
-                : project.loop
-            }
+            asset={asset}
             active={active}
             onProgress={handleProgress}
           />
+
+          {/* The card's resting face. A paused <video> keeps showing the frame
+              it stopped on, so without this a card you had hovered once
+              stayed on a random mid-film frame instead of its thumbnail. It
+              fades out while the pointer is over the card and back in when it
+              leaves. Hover devices only: on touch the preview plays by
+              viewport and there is no "leave" to return from. */}
+          {canHover && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={poster}
+              alt=""
+              aria-hidden
+              draggable={false}
+              className={cn(
+                "pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-[var(--duration-base)] ease-[var(--ease-out-expo)]",
+                hovered ? "opacity-0" : "opacity-100",
+              )}
+            />
+          )}
 
           {/* Playhead for the preview loop. */}
           <div
