@@ -35,8 +35,17 @@ OUT="$MEDIA/derived"
 MODE="${1:-all}"
 ONLY="${2:-}"
 
-# Cap the long side at 1920 while preserving aspect ratio, keeping dims even.
-SCALE="scale='if(gt(iw,ih),1920,-2)':'if(gt(iw,ih),-2,1920)'"
+# Long side and quality, per slug. 1920 is the house default. A piece goes up to
+# 2560 when the stretch to a full-bleed QHD or Retina screen visibly softens it.
+# Re-encoding at a new size needs a bump in LOOP_REVISION and FILM_REVISION.
+set_quality() {
+  LONG=1920 LOOP_CRF=28 FILM_CRF=23
+  case "$1" in
+    fish-audio-live-3) LONG=2560 LOOP_CRF=22 FILM_CRF=20 ;;
+  esac
+  # Cap the long side while preserving aspect ratio, keeping dims even.
+  SCALE="scale='if(gt(iw,ih),$LONG,-2)':'if(gt(iw,ih),-2,$LONG)'"
+}
 
 # slug | source (relative to public/media) | loop start seconds
 #
@@ -98,6 +107,7 @@ while IFS= read -r line; do
   input="$MEDIA/$src"
   dir="$OUT/$slug"
   mkdir -p "$dir"
+  set_quality "$slug"
 
   if [ ! -f "$input" ]; then
     echo "!! MISSING SOURCE: $src"
@@ -108,7 +118,7 @@ while IFS= read -r line; do
     echo ">> loop   $slug"
     ffmpeg -nostdin -v error -y -ss "$start" -t 10 -i "$input" \
       -vf "$SCALE" -an \
-      -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p \
+      -c:v libx264 -preset slow -crf "$LOOP_CRF" -pix_fmt yuv420p \
       -movflags +faststart "$dir/loop.mp4" </dev/null
 
     echo ">> poster $slug"
@@ -120,7 +130,7 @@ while IFS= read -r line; do
     echo ">> film   $slug"
     ffmpeg -nostdin -v error -y -i "$input" \
       -vf "$SCALE" \
-      -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p \
+      -c:v libx264 -preset slow -crf "$FILM_CRF" -pix_fmt yuv420p \
       -c:a aac -b:a 128k -ac 2 \
       -movflags +faststart "$dir/film.mp4" </dev/null
   fi

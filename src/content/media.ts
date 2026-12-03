@@ -92,6 +92,13 @@ const LOOP_REVISION: Record<string, number> = {
   "blazar-mantis-135": 2,
   // 2: moved from 4s to 4.2s. The cut into the wide shot lands at 4.167s, so
   // the first cut opened on five frames of the title shot before it.
+  // 3: re-encoded at 2560 wide. 1920 looked soft stretched across a QHD screen.
+  "fish-audio-live-3": 3,
+};
+
+/** The same token for film.mp4. Bump a slug here when its film is re-encoded. */
+const FILM_REVISION: Record<string, number> = {
+  // 2: re-encoded at 2560 wide, with the loop.
   "fish-audio-live-3": 2,
 };
 
@@ -123,12 +130,18 @@ export function derivedFilm(
   slug: string,
   opts: { alt: string; aspect?: AspectRatio; duration: number },
 ): VideoAsset {
+  const revision = FILM_REVISION[slug];
   return {
     kind: "video",
     id: `${slug}-film`,
-    // The film's own bytes are untouched by a loop re-cut, so it keeps a clean
-    // URL; the poster it shares with the loop does not.
-    sources: [{ src: `${DERIVED}/${slug}/film.mp4`, type: "video/mp4" }],
+    // The film's own bytes are untouched by a loop re-cut, so it has its own
+    // revision; the poster it shares with the loop follows the loop's.
+    sources: [
+      {
+        src: `${DERIVED}/${slug}/film.mp4${revision ? `?v=${revision}` : ""}`,
+        type: "video/mp4",
+      },
+    ],
     poster: `${DERIVED}/${slug}/poster.jpg${loopRevision(slug)}`,
     aspect: opts.aspect ?? "16/9",
     duration: opts.duration,
