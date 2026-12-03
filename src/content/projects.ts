@@ -193,6 +193,8 @@ const seeds: ProjectSeed[] = [
     slug: "nozomio-folk-doordash",
     client: "Nozomio",
     title: "Folk × DoorDash Giveaway",
+    // The YouTube cover.
+    thumbnail: "thumbnail.ed54751f.jpg",
     summary:
       "A short promo cut for a credit giveaway campaign — fast, bright, and built to hold attention in a feed rather than a cinema.",
     filmDuration: 34,
